@@ -16,19 +16,28 @@ EventKit is Apple's framework for accessing calendars, events, and reminders. It
 
 ## What the demo shows
 
-comming soon ...
+- Create a calendar event with a title, start time, duration, and optional alarm five minutes before it starts.
+- Open Apple's built-in event editor through EventKitUI, or save the event directly through EventKit after granting full calendar access.
+- List calendar events for the next seven days and compare the saved event with Apple's Calendar app.
+- Create a reminder and mark the most recently created reminder as completed. The reminder is also visible in Apple's Reminders app; the demo currently completes reminders rather than deleting them.
 
 ## How to run it
 
 1. Open `Demo/EventKitDemo.xcodeproj` on a Mac.
-2. Choose an iOS simulator or device and press Run.
-3. Grant full calendar access when prompted to list and create events.
+2. Choose an iOS simulator or device compatible with the project's deployment target and press Run. For a physical device, select your own development team under Signing & Capabilities.
+3. In the **Kalender** tab, enter the event details and tap **Apple Termin-Editor öffnen** to save through Apple's editor. To save directly and list upcoming events, tap **Kalenderzugriff erlauben** and grant full calendar access.
+4. In the **Erinnerungen** tab, tap **Erinnerungen erlauben** and grant reminder access. Enter a title, tap **Erinnerung erstellen**, then use **Als erledigt markieren** to complete it.
+5. Open Apple's Calendar or Reminders app to see the saved data. If access was denied, use **App-Einstellungen öffnen** to change the permissions.
 
-**Requirements:** Xcode 15 or later, iOS 17 or later. A simulator is sufficient; no API key is needed. Confirm the actual minimum versions once the project exists.
+**Requirements:** A Mac with Xcode and an iOS SDK and simulator runtime or device compatible with the deployment target. The current project configuration sets `IPHONEOS_DEPLOYMENT_TARGET` to **27.2**; use an Xcode version that supports this target. A simulator is sufficient; no API key is needed. Set up a writable default calendar in Apple's Calendar app and a writable default reminder list in Apple's Reminders app before testing direct creation.
 
 ## What was hard?
 
-comming soon ...
+The main implementation challenges are:
+
+- **Separate permissions:** Calendar events and reminders need separate access requests and usage descriptions. The demo requests full calendar access because it also reads existing events, and handles denied access with a link to the app's settings.
+- **Integrating Apple's editor into SwiftUI:** EventKitUI's `EKEventEditViewController` needs a `UIViewControllerRepresentable` wrapper and a coordinator to dismiss the editor and refresh the event list when it closes.
+- **Keeping data consistent:** The demo uses one shared `EKEventStore` and reloads events after saves, when the app becomes active, and when `EKEventStoreChanged` signals changes made elsewhere. Creating events or reminders also requires a writable default calendar or reminder list.
 
 ## Learn more
 
